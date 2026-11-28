@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tim — Personal Site</title>
+  <!-- 浏览器标签页小图标 (Favicon)：「初見」篆刻印章矢量图标 -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="day">
+  <!-- 固定不变的背景层：莫奈《喜鹊》(The Magpie, 1868–1869) -->
+  <div class="bg-artwork" aria-hidden="true"></div>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部导航栏：三个选项标签 + 最右侧白天/黑夜切换标识（合并在同一胶囊内） -->
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <div class="nav-tabs" role="tablist">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <button
+          class="nav-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-home"
+          id="tab-home"
+          data-tab="home"
+          type="button"
+        >
+          Home
+        </button>
+        <button
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-project"
+          id="tab-project"
+          data-tab="project"
+          type="button"
+        >
+          Project
+        </button>
+        <button
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-blog"
+          id="tab-blog"
+          data-tab="blog"
+          type="button"
+        >
+          Blog
+        </button>
+      </div>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <!-- 白天（原画直出） / 黑夜（静谧暮雪）切换按钮 -->
+      <button
+        class="theme-switch"
+        id="theme-switch"
+        type="button"
+        aria-label="切换白天与黑夜模式"
+        title="切换白天 / 黑夜"
+      >
+        <!-- 白天标识：太阳 -->
+        <svg
+          class="theme-icon icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
+        </svg>
+        <!-- 黑夜标识：弯月 -->
+        <svg
+          class="theme-icon icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 主体内容区 -->
+  <main class="site-main">
+    <!-- 第一个标签：首页（中间靠左下角） -->
+    <section
+      id="panel-home"
+      class="tab-panel panel-home is-active"
+      role="tabpanel"
+      aria-labelledby="tab-home"
+    >
+      <h1 class="hero-title">Hello, I'm Tim.</h1>
+
+      <p class="hero-bio">
+        A line about what you do, at
+        <span class="hover-card-wrapper">
+          <a
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link"
+            aria-describedby="somewhere-card"
+          >Somewhere</a><span class="punctuation">.</span>
+
+          <!-- 鼠标悬停在 Somewhere 上显示的详情卡片 -->
+          <span id="somewhere-card" class="hover-card" role="tooltip">
+            <span class="hover-card-header">
+              <span class="hover-card-title">Somewhere</span>
+              <span class="hover-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="hover-card-meta">
+              <span class="hover-card-role">Your role</span>
+              <span class="hover-card-date">2024–Present</span>
+            </span>
+            <span class="hover-card-desc">Hover cards hold the details.</span>
+          </span>
+        </span>
+      </p>
+
+      <div class="hero-links">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github</a>
+        <span class="link-divider" aria-hidden="true">/</span>
+        <a href="mailto:hello@example.com">email</a>
+      </div>
+    </section>
+
+    <!-- 第二个标签：Project（上方开阔留白区，仅显示 to be continued... + 闪烁光标） -->
+    <section
+      id="panel-project"
+      class="tab-panel panel-tbc"
+      role="tabpanel"
+      aria-labelledby="tab-project"
+      hidden
+    >
+      <p class="tbc-text">
+        to be continued...<span class="blinking-cursor" aria-hidden="true"></span>
+      </p>
+    </section>
+
+    <!-- 第三个标签：Blog（上方开阔留白区，仅显示 to be continued... + 闪烁光标） -->
+    <section
+      id="panel-blog"
+      class="tab-panel panel-tbc"
+      role="tabpanel"
+      aria-labelledby="tab-blog"
+      hidden
+    >
+      <p class="tbc-text">
+        to be continued...<span class="blinking-cursor" aria-hidden="true"></span>
+      </p>
+    </section>
+  </main>
+
+  <!-- 右下角画作署名 -->
+  <footer class="art-caption">
+    <span class="art-credit">Claude Monet, <em>The Magpie</em> (1869)</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
